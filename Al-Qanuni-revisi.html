@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Al-Qanuni Tour and Travel — perjalanan umroh yang nyaman, amanah, dan berkesan. Jelajahi paket Umroh Reguler dan Umroh Plus Turkey.">
+  <meta name="theme-color" content="#102c52">
+  <title>Al-Qanuni Tour & Travel | Temani Perjalanan Suci Anda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #102c52;
+      --blue: #1c4778;
+      --blue-light: #eaf1f8;
+      --gold: #c6a15b;
+      --gold-light: #ead9b6;
+      --white: #fff;
+      --ink: #1d2a3a;
+      --muted: #6c7888;
+      --paper: #f7f8fa;
+      --line: #e7ebf0;
+      --shadow: 0 18px 50px rgba(16,44,82,.11);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: "DM Sans", sans-serif; color: var(--ink); background: var(--white); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { background: var(--navy); color: rgba(255,255,255,.86); font-size: 12px; padding: 8px 0; }
+    .topbar-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .navbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(16,44,82,.08); }
+    .nav-inner { min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width: 210px; }
+    .brand-mark { width:43px; height:43px; display:grid; place-items:center; border:1.5px solid var(--gold); color:var(--gold); border-radius:13px 13px 13px 4px; font-family:"Playfair Display",serif; font-weight:700; font-size:22px; }
+    .brand-name { color:var(--navy); font-weight:700; letter-spacing:.07em; font-size:14px; line-height:1.25; }
+    .brand-name small { display:block; color:var(--gold); font-size:9px; letter-spacing:.22em; margin-top:4px; }
+    .nav-links { display:flex; align-items:center; gap:25px; font-size:13px; font-weight:600; color:#435166; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .menu-toggle { display:none; border:0; background:var(--blue-light); color:var(--navy); width:42px; height:42px; border-radius:12px; font-size:21px; cursor:pointer; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:1px solid transparent; padding:12px 19px; border-radius:999px; font-size:13px; font-weight:700; cursor:pointer; transition:.25s ease; }
+    .btn-gold { background:var(--gold); color:#fff; box-shadow:0 8px 20px rgba(198,161,91,.25); }
+    .btn-gold:hover { background:#ad8744; transform:translateY(-2px); }
+    .btn-outline { border-color:rgba(255,255,255,.6); color:#fff; background:transparent; }
+    .btn-outline:hover { background:#fff; color:var(--navy); }
+    .btn-blue { background:var(--navy); color:#fff; }
+    .btn-blue:hover { background:var(--blue); transform:translateY(-2px); }
+    .hero { min-height:640px; display:flex; align-items:center; color:#fff; position:relative; overflow:hidden; background:linear-gradient(90deg, rgba(7,25,49,.91) 0%, rgba(12,39,71,.72) 48%, rgba(12,39,71,.18) 100%), url("https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat; }
+    .hero:after { content:""; position:absolute; inset:auto 0 0; height:90px; background:linear-gradient(transparent,rgba(8,27,50,.18)); pointer-events:none; }
+    .hero-content { position:relative; z-index:1; max-width:690px; padding:90px 0 105px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--gold-light); text-transform:uppercase; letter-spacing:.19em; font-size:11px; font-weight:700; }
+    .eyebrow:before { content:""; width:30px; height:1px; background:var(--gold); }
+    h1,h2,h3 { font-family:"Playfair Display",serif; font-weight:700; line-height:1.18; }
+    .hero h1 { font-size:clamp(42px,6vw,68px); margin:22px 0 18px; letter-spacing:-.025em; }
+    .hero h1 span { color:var(--gold-light); }
+    .hero p { max-width:550px; color:rgba(255,255,255,.83); font-size:16px; }
+    .hero-buttons { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+    .hero-note { margin-top:35px; display:flex; align-items:center; gap:12px; color:rgba(255,255,255,.75); font-size:12px; }
+    .hero-note b { color:#fff; }
+    .trust-strip { background:#fff; position:relative; z-index:2; margin-top:-34px; }
+    .trust-grid { display:grid; grid-template-columns:repeat(4,1fr); background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+    .trust-item { padding:23px 20px; display:flex; align-items:center; gap:13px; border-right:1px solid var(--line); }
+    .trust-item:last-child { border:0; }
+    .trust-icon { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; background:var(--blue-light); color:var(--blue); border-radius:13px; font-size:19px; }
+    .trust-item strong { display:block; color:var(--navy); font-size:13px; }
+    .trust-item span { color:var(--muted); font-size:11px; }
+    section { padding:94px 0; }
+    .section-head { max-width:650px; margin:0 auto 42px; text-align:center; }
+    .section-kicker { color:var(--gold); font-size:11px; letter-spacing:.2em; text-transform:uppercase; font-weight:700; }
+    .section-head h2 { color:var(--navy); font-size:clamp(30px,4vw,43px); margin:12px 0; }
+    .section-head p { color:var(--muted); font-size:14px; }
+    .packages { background:var(--paper); }
+    .filter-row { display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin:-12px 0 30px; }
+    .filter-btn { border:1px solid var(--line); background:#fff; color:#657184; padding:9px 16px; border-radius:99px; cursor:pointer; font-size:12px; font-weight:700; }
+    .filter-btn.active,.filter-btn:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .package-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .package-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:0 7px 25px rgba(16,44,82,.045); transition:.3s; display:flex; flex-direction:column; }
+    .package-card:hover { transform:translateY(-7px); box-shadow:var(--shadow); }
+    .package-card[hidden] { display:none; }
+    .package-image { height:205px; position:relative; overflow:hidden; background:#dce5ed; }
+    .package-image img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .package-card:hover .package-image img { transform:scale(1.06); }
+    .tag { position:absolute; top:15px; left:15px; padding:6px 11px; background:var(--gold); color:#fff; border-radius:99px; font-size:10px; font-weight:700; letter-spacing:.04em; }
+    .duration { position:absolute; right:14px; bottom:14px; background:rgba(16,44,82,.88); color:#fff; border-radius:99px; padding:6px 11px; font-size:11px; }
+    .package-body { padding:22px; display:flex; flex-direction:column; flex:1; }
+    .package-type { color:var(--gold); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .package-body h3 { color:var(--navy); font-size:23px; margin:6px 0 9px; }
+    .package-desc { color:var(--muted); font-size:12px; min-height:40px; }
+    .feature-list { list-style:none; margin:17px 0; display:grid; gap:8px; }
+    .feature-list li { color:#566274; font-size:12px; display:flex; gap:8px; }
+    .feature-list li:before { content:"✓"; color:var(--gold); font-weight:800; }
+    .price-row { border-top:1px solid var(--line); padding-top:16px; margin-top:auto; display:flex; justify-content:space-between; align-items:end; gap:10px; }
+    .price-label { display:block; color:var(--muted); font-size:10px; }
+    .price { display:block; color:var(--navy); font-size:20px; font-weight:700; letter-spacing:-.04em; }
+    .price-note { color:#8993a1; font-size:9px; }
+    .price-row .btn { padding:10px 14px; font-size:11px; }
+    .notice { margin:24px auto 0; max-width:850px; text-align:center; color:#7b8491; font-size:11px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; }
+    .about-visual { position:relative; padding:0 35px 35px 0; }
+    .about-visual img { width:100%; height:460px; object-fit:cover; border-radius:22px; }
+    .about-stamp { position:absolute; right:0; bottom:0; background:var(--navy); color:#fff; padding:23px; border:5px solid #fff; border-radius:18px; max-width:190px; }
+    .about-stamp strong { display:block; color:var(--gold-light); font-family:"Playfair Display",serif; font-size:28px; }
+    .about-copy .section-kicker { display:block; }
+    .about-copy h2 { color:var(--navy); font-size:clamp(31px,4vw,44px); margin:12px 0 18px; }
+    .about-copy p { color:var(--muted); font-size:14px; margin-bottom:15px; }
+    .value-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:26px 0 30px; }
+    .value-item { display:flex; gap:11px; align-items:flex-start; }
+    .value-item i { color:var(--gold); font-style:normal; font-size:19px; }
+    .value-item strong { display:block; color:var(--navy); font-size:12px; }
+    .value-item span { display:block; color:var(--muted); font-size:11px; }
+    .turkey { background:var(--navy); color:#fff; overflow:hidden; }
+    .turkey-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
+    .turkey .section-kicker { color:var(--gold-light); }
+    .turkey h2 { font-size:clamp(32px,4vw,46px); margin:13px 0 17px; }
+    .turkey p { color:rgba(255,255,255,.72); font-size:14px; }
+    .turkey-points { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:25px 0 30px; }
+    .turkey-points span { color:rgba(255,255,255,.9); font-size:12px; }
+    .turkey-points span:before { content:"✦"; color:var(--gold); margin-right:8px; }
+    .turkey-images { display:grid; grid-template-columns:1fr 1fr; gap:14px; transform:rotate(2deg); }
+    .turkey-images img { width:100%; height:210px; object-fit:cover; border-radius:16px; }
+    .turkey-images img:first-child { margin-top:35px; }
+    .gallery { background:var(--paper); }
+    .gallery-grid { display:grid; grid-template-columns:1.25fr 1fr 1fr; grid-template-rows:190px 190px; gap:14px; }
+    .gallery-grid img { width:100%; height:100%; object-fit:cover; border-radius:16px; }
+    .gallery-grid img:first-child { grid-row:span 2; }
+    .testimonial-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .quote-card { padding:27px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:0 8px 28px rgba(16,44,82,.04); }
+    .commitment-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; background:var(--blue-light); color:var(--gold); font-size:23px; margin-bottom:18px; }
+    .quote-card blockquote { color:#596678; font-size:13px; margin:16px 0 22px; }
+    .reviewer { display:flex; align-items:center; gap:11px; }
+    .avatar { width:39px; height:39px; border-radius:50%; display:grid; place-items:center; background:var(--blue-light); color:var(--navy); font-weight:700; }
+    .reviewer strong { display:block; color:var(--navy); font-size:12px; }
+    .reviewer span { color:var(--muted); font-size:10px; }
+    .contact { background:var(--paper); }
+    .contact-wrap { display:grid; grid-template-columns:.9fr 1.1fr; gap:28px; align-items:stretch; }
+    .contact-info { background:var(--navy); color:#fff; border-radius:22px; padding:36px; }
+    .contact-info h2 { font-size:34px; margin:10px 0 13px; }
+    .contact-info p { color:rgba(255,255,255,.7); font-size:13px; }
+    .contact-detail { display:flex; gap:13px; margin-top:25px; align-items:flex-start; }
+    .contact-detail b { display:block; color:var(--gold-light); font-size:12px; }
+    .contact-detail span { display:block; color:rgba(255,255,255,.8); font-size:12px; overflow-wrap:anywhere; }
+    .contact-form { background:#fff; border:1px solid var(--line); border-radius:22px; padding:34px; }
+    .contact-form h3 { color:var(--navy); font-size:26px; margin-bottom:7px; }
+    .contact-form > p { color:var(--muted); font-size:12px; margin-bottom:22px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field.full { grid-column:1/-1; }
+    .field label { color:#465367; font-size:11px; font-weight:700; }
+    .field input,.field select,.field textarea { width:100%; border:1px solid #dfe5ec; border-radius:10px; padding:12px 13px; outline:none; color:var(--ink); background:#fff; font-size:12px; }
+    .field input:focus,.field select:focus,.field textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(198,161,91,.12); }
+    .field textarea { min-height:90px; resize:vertical; }
+    .contact-form .btn { width:100%; margin-top:18px; }
+    footer { background:#0a203d; color:#fff; padding:55px 0 22px; }
+    .footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:35px; padding-bottom:38px; }
+    footer .brand-name { color:#fff; }
+    .footer-about p { color:rgba(255,255,255,.62); font-size:12px; margin-top:17px; max-width:300px; }
+    footer h4 { color:var(--gold-light); font-size:12px; margin-bottom:15px; }
+    footer ul { list-style:none; display:grid; gap:9px; }
+    footer li,footer a { color:rgba(255,255,255,.68); font-size:11px; }
+    footer a:hover { color:var(--gold-light); }
+    .copyright { border-top:1px solid rgba(255,255,255,.12); padding-top:19px; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; color:rgba(255,255,255,.48); font-size:10px; }
+    .wa-float { position:fixed; z-index:60; right:22px; bottom:22px; width:57px; height:57px; border-radius:50%; background:#20b96b; color:#fff; display:grid; place-items:center; font-size:25px; box-shadow:0 10px 25px rgba(0,0,0,.2); transition:.2s; }
+    .wa-float:hover { transform:translateY(-4px) scale(1.04); }
+    .modal { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(5,19,37,.72); }
+    .modal.open { display:flex; }
+    .modal-box { width:min(560px,100%); max-height:88vh; overflow:auto; background:#fff; border-radius:20px; padding:30px; position:relative; }
+    .modal-close { position:absolute; top:13px; right:15px; width:35px; height:35px; border:0; border-radius:50%; background:var(--blue-light); color:var(--navy); cursor:pointer; font-size:20px; }
+    .modal-box h3 { color:var(--navy); font-size:28px; margin:8px 35px 10px 0; }
+    .modal-box p,.modal-box li { color:var(--muted); font-size:13px; }
+    .modal-box ul { padding-left:20px; margin:15px 0 22px; }
+    .modal-price { color:var(--navy); font-weight:700; font-size:22px; margin:15px 0; }
+    .small-print { font-size:10px !important; color:#929ba7 !important; margin-top:10px; }
+    @media (max-width: 980px) {
+      .nav-links { gap:14px; font-size:12px; }
+      .nav-actions .btn { padding:10px 13px; }
+      .package-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1.3fr 1fr 1fr; }
+      .footer-grid > div:last-child { grid-column:2/4; }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner { justify-content:center; text-align:center; }
+      .nav-inner { min-height:70px; }
+      .menu-toggle { display:block; }
+      .nav-actions .btn { display:none; }
+      .nav-links { display:none; position:absolute; top:70px; left:0; right:0; background:#fff; padding:18px 22px 22px; border-bottom:1px solid var(--line); box-shadow:0 15px 25px rgba(16,44,82,.08); flex-direction:column; align-items:stretch; gap:0; }
+      .nav-links.show { display:flex; }
+      .nav-links a { padding:11px 0; border-bottom:1px solid var(--line); }
+      .hero { min-height:590px; background-position:58% center; }
+      .hero-content { padding:75px 0 95px; }
+      .trust-grid { grid-template-columns:1fr 1fr; }
+      .trust-item:nth-child(2) { border-right:0; }
+      .trust-item:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+      section { padding:72px 0; }
+      .about-grid,.turkey-grid,.contact-wrap { grid-template-columns:1fr; gap:35px; }
+      .about-visual img { height:360px; }
+      .turkey-images { max-width:560px; }
+      .testimonial-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-rows:150px 150px; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .footer-about { grid-column:1/-1; }
+      .footer-grid > div:last-child { grid-column:auto; }
+    }
+    @media (max-width: 540px) {
+      .container { width:min(100% - 30px,1160px); }
+      .brand { min-width:0; }
+      .brand-name { font-size:12px; }
+      .hero h1 { font-size:43px; }
+      .hero p { font-size:14px; }
+      .trust-item { padding:16px 12px; gap:9px; }
+      .trust-icon { width:35px; height:35px; flex-basis:35px; font-size:16px; }
+      .trust-item strong { font-size:11px; }
+      .trust-item span { font-size:9px; }
+      .package-grid { grid-template-columns:1fr; }
+      .package-image { height:220px; }
+      .value-grid,.turkey-points { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:145px 145px 145px; }
+      .gallery-grid img:first-child { grid-row:auto; grid-column:span 2; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .contact-info,.contact-form { padding:25px; }
+      .footer-grid { grid-template-columns:1fr 1fr; gap:25px 15px; }
+      .copyright { justify-content:center; text-align:center; }
+      .wa-float { right:15px; bottom:15px; width:52px; height:52px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- GANTI nomor WhatsApp pada variabel WHATSAPP_NUMBER di bagian JavaScript. -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>✦ Melayani perjalanan ibadah dengan sepenuh hati</span>
+      <span>✆ Konsultasi: <b>WhatsApp Al-Qanuni</b></span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Al-Qanuni Tour and Travel">
+        <img src="LOGO.JPEG" alt="gambar LOGO"
+        style="width: 60px;height: auto;">
+        <span class="brand-name">AL-QANUNI<small>TOUR &amp; TRAVEL</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Beranda</a><a href="#paket">Paket Umroh</a><a href="#tentang">Tentang Kami</a>
+        <a href="#turkey">Plus Turkey</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-gold" href="#kontak">Konsultasi Sekarang</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Perjalanan suci, kenangan abadi</span>
+          <h1>Temani Langkah Suci Anda <span>Menuju Baitullah</span></h1>
+          <p>Wujudkan niat mulia beribadah ke Tanah Suci bersama Al-Qanuni Tour &amp; Travel. Perjalanan yang direncanakan dengan perhatian, kenyamanan, dan pelayanan sepenuh hati.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="#paket">Jelajahi Paket <span>→</span></a>
+            <a class="btn btn-outline" href="#kontak">Konsultasi Gratis</a>
+          </div>
+          <div class="hero-note"><span>✦</span><span><b>Umroh Reguler &amp; Plus Turkey</b><br>Temukan perjalanan yang sesuai dengan kebutuhan Anda.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item"><span class="trust-icon">✧</span><div><strong>Pelayanan Ramah</strong><span>Mendampingi setiap langkah</span></div></div>
+          <div class="trust-item"><span class="trust-icon">☾</span><div><strong>Pembimbing Ibadah</strong><span>Informasi dan bimbingan</span></div></div>
+          <div class="trust-item"><span class="trust-icon">◇</span><div><strong>Paket Fleksibel</strong><span>Pilihan sesuai kebutuhan</span></div></div>
+          <div class="trust-item"><span class="trust-icon">✦</span><div><strong>Konsultasi Mudah</strong><span>Hubungi tim kami</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="packages" id="paket">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Pilihan perjalanan</span>
+          <h2>Paket Umroh Pilihan</h2>
+          <p>Pilih perjalanan yang paling sesuai dengan waktu, kebutuhan, dan kenyamanan Anda. Hubungi tim kami untuk memperoleh rincian keberangkatan.</p>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">Semua Paket</button>
+          <button class="filter-btn" data-filter="reguler">Umroh Reguler</button>
+          <button class="filter-btn" data-filter="turkey">Umroh Plus Turkey</button>
+        </div>
+        <div class="package-grid" id="packageGrid">
+          <article class="package-card" data-category="reguler">
+            <div class="package-image"><img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80" alt="Masjidil Haram dan Ka'bah" loading="lazy"><span class="tag">HEMAT</span><span class="duration">12 Hari</span></div>
+            <div class="package-body"><span class="package-type">Paket Umroh Spesial 12 Hari</span><h3>Umroh Hemat</h3><p class="package-desc">Pilihan perjalanan ibadah dengan fasilitas esensial dan nyaman.</p>
+              <ul class="feature-list"><li>Tiket pesawat pulang-pergi</li><li>Hotel Bintang 3/4 (Snood Ajyad dan Jawharat Rasyid)</li><li>Makan 3 kali sehari</li><li>Transportasi dan pembimbing ibadah</li></ul>
+              <div class="price-row"><div><span class="price-label">Mulai dari / jamaah</span><strong class="price">Rp28.500.000</strong><span class="price-note">Harga simulasi</span></div><button class="btn btn-blue detail-btn" data-package="0">Detail Paket</button></div>
+            </div>
+          </article>
+          <article class="package-card" data-category="reguler">
+            <div class="package-image"><img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80" alt="Masjid Nabawi di Madinah" loading="lazy"><span class="tag">FAVORIT</span><span class="duration">12 Hari</span></div>
+            <div class="package-body"><span class="package-type">Umroh Reguler</span><h3>Umroh Premium</h3><p class="package-desc">Kenyamanan ekstra dengan pilihan akomodasi yang lebih premium.</p>
+              <ul class="feature-list"><li>Hotel bintang 4 (Makkah : Grand Al Massa, Madinah : Al Ansar Golden Tulip)</li><li>Tiket pesawat pulang-pergi</li><li>Makan 3 kali sehari</li><li>Transportasi dan pembimbing ibadah</li></ul>
+              <div class="price-row"><div><span class="price-label">Mulai dari / jamaah</span><strong class="price">Rp32.500.000</strong><span class="price-note">Harga simulasi</span></div><button class="btn btn-blue detail-btn" data-package="1">Detail Paket</button></div>
+            </div>
+          </article>
+          <article class="package-card" data-category="reguler">
+            <div class="package-image"><img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80" alt="Arsitektur Masjidil Haram" loading="lazy"><span class="tag">EKSKLUSIF</span><span class="duration">12 Hari</span></div>
+            <div class="package-body"><span class="package-type">Umroh Reguler</span><h3>Umroh VIP</h3><p class="package-desc">Pilihan bagi jamaah yang mengutamakan fasilitas dan kenyamanan.</p>
+              <ul class="feature-list"><li>Hotel bintang 5 (sesuai ketersediaan)</li><li>Lokasi hotel strategis</li><li>Tiket pesawat pulang-pergi</li><li>Makan dan transportasi</li></ul>
+              <div class="price-row"><div><span class="price-label">Mulai dari / jamaah</span><strong class="price">Rp38.500.000</strong><span class="price-note">Harga simulasi</span></div><button class="btn btn-blue detail-btn" data-package="2">Detail Paket</button></div>
+            </div>
+          </article>
+          <article class="package-card" data-category="turkey">
+            <div class="package-image"><img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80" alt="Kota Istanbul Turki" loading="lazy"><span class="tag">BEST SELLER</span><span class="duration">15 Hari</span></div>
+            <div class="package-body"><span class="package-type">Umroh Plus Turkey</span><h3>Umroh Plus Turkey</h3><p class="package-desc">Padukan ibadah di Tanah Suci dengan pengalaman menjelajahi Istanbul.</p>
+              <ul class="feature-list"><li>Ibadah di Makkah dan Madinah</li><li>City tour Istanbul</li><li>Hagia Sophia dan Blue Mosque</li><li>Bosphorus dan akomodasi</li></ul>
+              <div class="price-row"><div><span class="price-label">Mulai dari / jamaah</span><strong class="price">Rp39.500.000</strong><span class="price-note">Harga simulasi</span></div><button class="btn btn-blue detail-btn" data-package="3">Detail Paket</button></div>
+            </div>
+          </article>
+          <article class="package-card" data-category="turkey">
+            <div class="package-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80" alt="Pemandangan Istanbul dan Bosphorus" loading="lazy"><span class="tag">PREMIUM</span><span class="duration">17 Hari</span></div>
+            <div class="package-body"><span class="package-type">Umroh Plus Turkey</span><h3>Turkey Premium</h3><p class="package-desc">Pengalaman lebih panjang dengan pilihan akomodasi premium.</p>
+              <ul class="feature-list"><li>Hotel bintang 5</li><li>Tiket pesawat internasional</li><li>City tour dan Bosphorus Cruise</li><li>Tour leader dan makan</li></ul>
+              <div class="price-row"><div><span class="price-label">Mulai dari / jamaah</span><strong class="price">Rp45.500.000</strong><span class="price-note">Harga simulasi</span></div><button class="btn btn-blue detail-btn" data-package="4">Detail Paket</button></div>
+            </div>
+          </article>
+        </div>
+        <p class="notice">*Harga di atas merupakan contoh/simulasi untuk tampilan website, bukan penawaran resmi. Harga final, jadwal, maskapai, hotel, visa, dan fasilitas harus dikonfirmasi langsung kepada Al-Qanuni Tour &amp; Travel sebelum pembayaran.</p>
+      </div>
+    </section>
+
+    <section id="tentang">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1100&q=85" alt="Suasana Masjid Nabawi" loading="lazy">
+          <div class="about-stamp"><strong>Al-Qanuni</strong><span>Menemani perjalanan ibadah dengan sepenuh hati.</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="section-kicker">Mengenal kami</span>
+          <h2>Lebih dari Sekadar Perjalanan</h2>
+          <p>Al-Qanuni Tour &amp; Travel hadir untuk membantu calon jamaah merencanakan perjalanan ibadah umroh dengan informasi yang jelas dan pelayanan yang penuh perhatian.</p>
+          <p>Kami percaya bahwa perjalanan menuju Tanah Suci adalah momen istimewa. Karena itu, setiap kebutuhan perjalanan perlu dipersiapkan dengan baik sejak konsultasi hingga kepulangan.</p>
+          <div class="value-grid">
+            <div class="value-item"><i>✦</i><div><strong>Amanah</strong><span>Mengutamakan keterbukaan informasi.</span></div></div>
+            <div class="value-item"><i>♡</i><div><strong>Sepenuh Hati</strong><span>Melayani dengan ramah dan peduli.</span></div></div>
+            <div class="value-item"><i>☾</i><div><strong>Bimbingan</strong><span>Mendukung persiapan ibadah jamaah.</span></div></div>
+            <div class="value-item"><i>◇</i><div><strong>Kenyamanan</strong><span>Perencanaan perjalanan yang terarah.</span></div></div>
+          </div>
+          <a href="#kontak" class="btn btn-blue">Kenali Layanan Kami →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="turkey" id="turkey">
+      <div class="container turkey-grid">
+        <div>
+          <span class="section-kicker">Perjalanan istimewa</span>
+          <h2>Umroh Plus Turkey</h2>
+          <p>Lengkapi perjalanan ibadah Anda dengan pengalaman mengenal keindahan sejarah dan budaya Istanbul. Kunjungi landmark ikonik Turki dalam satu rangkaian perjalanan yang direncanakan dengan baik.</p>
+          <div class="turkey-points"><span>Hagia Sophia</span><span>Blue Mosque</span><span>Bosphorus Cruise</span><span>City Tour Istanbul</span></div>
+          <a href="#paket" class="btn btn-gold">Lihat Paket Turkey →</a>
+        </div>
+        <div class="turkey-images">
+          <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80" alt="Istanbul" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=800&q=80" alt="Masjid di Istanbul" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80" alt="Pemandangan kota" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=80" alt="Pemandangan Bosphorus" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeri">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">Momen perjalanan</span><h2>Galeri Perjalanan</h2><p>Inspirasi destinasi yang dapat menjadi bagian dari perjalanan ibadah dan wisata Anda.</p></div>
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1000&q=80" alt="Masjidil Haram" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=700&q=80" alt="Masjid Nabawi" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=700&q=80" alt="Istanbul" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=700&q=80" alt="Masjid di Turki" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80" alt="Pemandangan Turki" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="testimoni">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Komitmen kami</span>
+          <h2>Nilai-Nilai Pelayanan Al-Qanuni</h2>
+          <p>Kami berkomitmen menghadirkan pendampingan perjalanan ibadah yang mengutamakan amanah, kepedulian, dan kenyamanan jamaah.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="quote-card">
+            <div class="commitment-icon" aria-hidden="true">✦</div>
+            <h3 style="color:var(--navy);font-size:21px;margin-bottom:10px;">Amanah &amp; Terpercaya</h3>
+            <p style="color:var(--muted);font-size:13px;">Mengutamakan keterbukaan informasi mengenai paket, fasilitas, biaya, dan persiapan perjalanan.</p>
+          </article>
+          <article class="quote-card">
+            <div class="commitment-icon" aria-hidden="true">♡</div>
+            <h3 style="color:var(--navy);font-size:21px;margin-bottom:10px;">Pelayanan Sepenuh Hati</h3>
+            <p style="color:var(--muted);font-size:13px;">Melayani setiap jamaah dengan ramah, peduli, dan memperhatikan kebutuhan perjalanan.</p>
+          </article>
+          <article class="quote-card">
+            <div class="commitment-icon" aria-hidden="true">☾</div>
+            <h3 style="color:var(--navy);font-size:21px;margin-bottom:10px;">Pendampingan Ibadah</h3>
+            <p style="color:var(--muted);font-size:13px;">Mendukung persiapan dan perjalanan ibadah melalui informasi serta bimbingan yang terarah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="kontak">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">Kami siap membantu</span><h2>Mulai Konsultasi Perjalanan Anda</h2><p>Isi formulir berikut. Tim kami dapat dihubungi melalui WhatsApp untuk membantu menjawab pertanyaan Anda.</p></div>
+        <div class="contact-wrap">
+          <div class="contact-info">
+            <span class="section-kicker">Hubungi kami</span><h2>Mari Rencanakan Perjalanan Suci Anda</h2><p>Silakan hubungi Al-Qanuni Tour &amp; Travel untuk menanyakan paket, jadwal, fasilitas, dan persyaratan perjalanan.</p>
+            <div class="contact-detail"><span>✆</span><div><b>WhatsApp</b><span id="contactPhone">+6281170772626</span></div></div>
+            <div class="contact-detail"><span>✉</span><div><b>Email</b><span>ptalqanuniglobalwisata@gmail.com</span></div></div>
+            <div class="contact-detail"><span>⌖</span><div><b>Alamat Kantor</b><span>Jl/ Hangtauh Ujung, No. 150 (Depan Kantor BKN) Kota Pekanbaru,Riau</span></div></div>
+            <div class="contact-detail"><span>◎</span><div><b>Media Sosial</b><span>@alqanunitourandtravel</span></div></div>
+          </div>
+          <form class="contact-form" id="bookingForm">
+            <h3>Form Konsultasi</h3><p>Lengkapi data berikut untuk memulai percakapan dengan admin.</p>
+            <div class="form-grid">
+              <div class="field"><label for="name">Nama Lengkap</label><input id="name" name="name" placeholder="Nama Anda" required></div>
+              <div class="field"><label for="phone">Nomor WhatsApp</label><input id="phone" name="phone" type="tel" placeholder="08xxxxxxxxxx" required></div>
+              <div class="field full"><label for="package">Paket yang Diminati</label><select id="package" name="package" required><option value="">Pilih paket</option><option>Umroh Hemat</option><option>Umroh Premium</option><option>Umroh VIP</option><option>Umroh Plus Turkey</option><option>Turkey Premium</option><option>Masih ingin konsultasi</option></select></div>
+              <div class="field full"><label for="message">Pesan Tambahan</label><textarea id="message" name="message" placeholder="Tuliskan pertanyaan atau rencana keberangkatan Anda..."></textarea></div>
+            </div>
+            <button class="btn btn-gold" type="submit">Kirim Konsultasi via WhatsApp →</button>
+            <p class="small-print">Dengan mengirim formulir, Anda akan diarahkan ke WhatsApp. Pastikan nomor admin sudah diperbarui oleh pengelola website.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about"><a class="brand" href="#home"><span class="brand-mark"><img src="logo list.PNG" alt="gambar LOGO"
+        style="width: 60px;height: auto;"></span>
+          <span class="brand-name">AL-QANUNI<small>TOUR &amp; TRAVEL</small></span></a><p>Menemani perjalanan ibadah Anda dengan perencanaan yang baik, informasi yang jelas, dan pelayanan sepenuh hati.</p></div>
+        <div><h4>Navigasi</h4><ul><li><a href="#home">Beranda</a></li><li><a href="#tentang">Tentang Kami</a></li><li><a href="#paket">Paket Umroh</a></li><li><a href="#galeri">Galeri</a></li></ul></div>
+        <div><h4>Layanan</h4><ul><li><a href="#paket">Umroh Reguler</a></li><li><a href="#turkey">Umroh Plus Turkey</a></li><li><a href="#kontak">Konsultasi</a></li><li><a href="#kontak">Pendaftaran</a></li></ul></div>
+        <div><h4>Informasi</h4><ul><li><a href="#kontak">Hubungi Kami</a></li><li><a href="#kontak">Alamat Kantor</a></li><li><a href="#kontak">Media Sosial</a></li></ul></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Al-Qanuni Tour &amp; Travel. Hak cipta dilindungi.</span><span>Temani perjalanan suci Anda.</span></div>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="floatingWA" href="#" aria-label="Chat WhatsApp">✆</a>
+
+  <div class="modal" id="packageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+      <span class="section-kicker">Informasi paket</span>
+      <h3 id="modalTitle">Nama Paket</h3>
+      <p id="modalDescription"></p>
+      <div class="modal-price" id="modalPrice"></div>
+      <ul id="modalFeatures"></ul>
+      <button class="btn btn-gold" id="modalBooking">Tanyakan Paket Ini via WhatsApp →</button>
+      <p class="small-print">Harga dan fasilitas merupakan simulasi dan perlu dikonfirmasi kepada admin.</p>
+    </div>
+  </div>
+
+  <script>
+    // Harusterdaftar 
+    const WHATSAPP_NUMBER = "081170772626";
+
+    // SUMBER DATA UTAMA PAKET: ubah nama/harga di sini saja.
+    // Pricelist dan pop-up Detail Paket akan mengikuti data ini secara otomatis.
+    const packages = [
+      { name:"Ramadhan 1448 H", price:"Rp40.000.000", duration:"12 Hari", description:"Pilihan perjalanan ibadah dengan fasilitas esensial dan nyaman.", features:["Hotel Bintang 3/4(Makkah : Snood Ajyad, Madinah : Jawharat Rasyid)","Tiket pesawat pulang-pergi","Makan 3 kali sehari","Transportasi dan pembimbing ibadah","Muthawwif/Pembimbing ibada Umrah Berpengalaman","Perlengkapan Umrah (Kain Ihram/Mukena, buku Panduan dan tas)","Asuransi Keberangkatan dan Manasik Umrah Pra-Keberangkatan"] },
+      { name:"Umrah Maret Bersama Ust Yurnalis", price:"Rp34.800.000", duration:"12 Hari", description:"Kenyamanan ekstra dengan pilihan akomodasi yang lebih premium.", features:["Hotel bintang 3/4 (Makkah : Grand Al Massa, Madinah : Al Ansar Golden Tulip)","Tiket pesawat pulang-pergi","Makan 3 kali sehari","Transportasi dan pembimbing ibadah","Muthawwif/Pembimbing ibada Umrah Berpengalaman","Perlengkapan Umrah (Kain Ihram/Mukena, buku Panduan dan tas)","Asuransi Keberangkatan dan Manasik Umrah Pra-Keberangkatan"] },
+      { name:"Umroh VIP", price:"Rp45.500.000", duration:"12 Hari", description:"Pilihan bagi jamaah yang mengutamakan fasilitas dan kenyamanan.", features:["Hotel bintang 5 (sesuai ketersediaan)","Lokasi hotel strategis","Tiket pesawat pulang-pergi","Makan 3 kali sehari","Transportasi dan pembimbing ibadah","Muthawwif/Pembimbing ibada Umrah Berpengalaman","Perlengkapan Umrah (Kain Ihram/Mukena, buku Panduan dan tas)","Asuransi Keberangkatan dan Manasik Umrah Pra-Keberangkatan"] },
+      { name:"Umrah + Turkey Maret Bersama Ust Yurnalis", price:"Rp38.500.000", duration:"15 Hari", description:"Padukan ibadah di Tanah Suci dengan pengalaman menjelajahi Istanbul.", features:["Ibadah di Makkah dan Madinah","Hotel Bintang 3/4(Makkah : Snood Ajyad, Madinah : Jawharat Rasyid)","City tour Istanbul","Hotel Turki-Istanbul : Westside Rotana, Cappadocia : Dinler","Hagia Sophia dan Blue Mosque","Bosphorus dan akomodasi"] },
+      { name:"Turkey Premium", price:"Rp45.500.000", duration:"17 Hari", description:"Pengalaman lebih panjang dengan pilihan akomodasi premium.", features:["Hotel bintang 4 dan 5","Tiket pesawat internasional","City tour dan Bosphorus Cruise","Tour leader dan makan"] }
+    ];
+
+    // Sinkronkan kartu pricelist dengan sumber data utama di atas.
+    document.querySelectorAll(".package-card").forEach((card, index) => {
+      const item = packages[index];
+      if (!item) return;
+      card.querySelector("h3").textContent = item.name;
+      card.querySelector(".price").textContent = item.price;
+      card.querySelector(".duration").textContent = item.duration;
+      card.querySelector(".package-desc").textContent = item.description;
+      const list = card.querySelector(".feature-list");
+      list.replaceChildren(...item.features.map(feature => {
+        const li = document.createElement("li");
+        li.textContent = feature;
+        return li;
+      }));
+    });
+
+    function whatsappLink(message) {
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+    }
+    function openWhatsApp(message) {
+      if (WHATSAPP_NUMBER === "6281234567890") {
+        alert("Silakan ganti nomor WhatsApp contoh pada variabel WHATSAPP_NUMBER di bagian JavaScript dengan nomor resmi Al-Qanuni terlebih dahulu.");
+        return;
+      }
+      window.open(whatsappLink(message), "_blank", "noopener");
+    }
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("show"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("show")));
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".package-card").forEach(card => {
+          card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    const modal = document.getElementById("packageModal");
+    let selectedPackage = null;
+    document.querySelectorAll(".detail-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedPackage = packages[Number(button.dataset.package)];
+        document.getElementById("modalTitle").textContent = selectedPackage.name;
+        document.getElementById("modalDescription").textContent = selectedPackage.description + " Durasi: " + selectedPackage.duration + ".";
+        document.getElementById("modalPrice").textContent = selectedPackage.price + " / jamaah (harga simulasi)";
+        const featureList = document.getElementById("modalFeatures");
+        featureList.replaceChildren(...selectedPackage.features.map(feature => {
+          const li = document.createElement("li");
+          li.textContent = feature;
+          return li;
+        }));
+        modal.classList.add("open");
+      });
+    });
+    function closeModal() { modal.classList.remove("open"); }
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+    document.getElementById("modalBooking").addEventListener("click", () => {
+      if (!selectedPackage) return;
+      openWhatsApp("Assalamualaikum Al-Qanuni Tour & Travel, saya ingin bertanya tentang paket " + selectedPackage.name + " dengan harga simulasi " + selectedPackage.price + ". Mohon informasi harga resmi, jadwal, fasilitas, dan persyaratannya.");
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const chosenPackage = document.getElementById("package").value;
+      const message = document.getElementById("message").value.trim();
+      const text = "Assalamualaikum Al-Qanuni Tour & Travel.%0A%0ASaya ingin konsultasi perjalanan umroh.%0ANama: " + encodeURIComponent(name) + "%0ANomor WhatsApp: " + encodeURIComponent(phone) + "%0APaket: " + encodeURIComponent(chosenPackage) + "%0APesan: " + encodeURIComponent(message);
+      openWhatsApp(decodeURIComponent(text));
+    });
+
+    document.getElementById("floatingWA").addEventListener("click", event => {
+      event.preventDefault();
+      openWhatsApp("Assalamualaikum Al-Qanuni Tour & Travel, saya ingin konsultasi mengenai paket umroh.");
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
